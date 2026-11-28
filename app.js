@@ -40,6 +40,15 @@
     if (!mega.hidden && !mega.contains(e.target) && !accBtn.contains(e.target)) closeMega();
   });
 
+  // Sur téléphone, le méga-menu s'ouvre dans le menu, juste sous « Accessoires ».
+  var header = $('.header'), mq = window.matchMedia('(max-width: 960px)');
+  function placeMega() {
+    if (mq.matches) { if (mega.parentNode !== nav) nav.insertBefore(mega, accBtn.nextSibling); }
+    else if (mega.parentNode !== header) header.appendChild(mega);
+  }
+  placeMega();
+  if (mq.addEventListener) mq.addEventListener('change', placeMega); else mq.addListener(placeMega);
+
   /* ---------- Catalogue accessoires ---------- */
   var BRANDS = window.BRANDS || [], CABLES = window.CABLES || [], CASQUES = window.CASQUES || [], ECOUTEURS = window.ECOUTEURS || [];
   var TABS = [['coques', 'Coques'], ['verres', 'Verres trempés'], ['cables', 'Câbles'], ['casques', 'Casques'], ['ecouteurs', 'Écouteurs']];

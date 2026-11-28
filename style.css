@@ -192,7 +192,12 @@ address{font-style:normal;font-size:17px;color:var(--text)}
   .nav.open{display:flex}
   .nav>a:not(.btn),.nav-acc{min-height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
   .nav .btn-call{margin-top:12px}
-  .mega{position:static;box-shadow:none;max-height:none}
+  .nav.open{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain}
+  .nav .mega{position:static;box-shadow:none;max-height:none;overflow:visible;border:0;background:var(--soft);border-radius:12px;margin:8px 0}
+  .nav .mega-in{padding:12px;gap:16px}
+  .nav .mega-intro{max-width:none;flex-basis:100%;padding:12px;background:#fff}
+  .nav .mega-col{flex-basis:100%}
+  .nav .mega-list a{min-height:44px;font-size:15px}
   .footer-in{padding-bottom:96px}
   .sticky-call{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:50;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 30px rgba(29,78,216,.4)}
   .sticky-call:hover{color:#fff}
