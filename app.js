@@ -12,6 +12,10 @@
     return e;
   };
 
+  var slug = function (s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  };
+
   /* ---------- Menu mobile ---------- */
   var burger = $('.burger'), nav = $('#menu');
   burger.addEventListener('click', function () {
@@ -97,8 +101,16 @@
       var items = state.tab === 'cables' ? CABLES : state.tab === 'casques' ? CASQUES : ECOUTEURS;
       $('#acc-title').textContent = TABS.filter(function (t) { return t[0] === state.tab; })[0][1];
       $('#acc-count').textContent = items.length + ' articles · prix en boutique';
-      var ul2 = el('ul', { class: 'models simple' });
-      items.forEach(function (x) { ul2.appendChild(el('li', null, x)); });
+      var isCab = state.tab === 'cables';
+      var ul2 = el('ul', { class: isCab ? 'cable-grid' : 'models simple' });
+      items.forEach(function (x) {
+        var li = el('li');
+        if (isCab) {
+          li.appendChild(el('img', { src: 'img/cables/' + slug(x) + '.svg', alt: 'Câble ' + x, width: '800', height: '600', loading: 'lazy' }));
+          li.appendChild(el('span', null, x.replace(/-/g, '\u2011')));
+        } else { li.textContent = x; }
+        ul2.appendChild(li);
+      });
       list.appendChild(ul2);
     }
   }
