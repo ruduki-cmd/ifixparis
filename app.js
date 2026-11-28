@@ -106,7 +106,14 @@
       items.forEach(function (x) {
         var li = el('li');
         if (isCab) {
-          li.appendChild(el('img', { src: 'img/cables/' + slug(x) + '.svg', alt: 'Câble ' + x, width: '800', height: '600', loading: 'lazy' }));
+          var pair = el('div', { class: 'pair' });
+          [['blanc', 'Blanc'], ['noir', 'Noir']].forEach(function (c) {
+            var fig = el('figure');
+            fig.appendChild(el('img', { src: 'img/cables/' + slug(x) + '-' + c[0] + '.svg', alt: 'Câble ' + x + ' ' + c[1].toLowerCase(), width: '800', height: '600', loading: 'lazy' }));
+            fig.appendChild(el('figcaption', null, c[1]));
+            pair.appendChild(fig);
+          });
+          li.appendChild(pair);
           li.appendChild(el('span', null, x.replace(/-/g, '\u2011')));
         } else { li.textContent = x; }
         ul2.appendChild(li);
