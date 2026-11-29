@@ -87,6 +87,7 @@ window.BRANDS = [
     { s: 'Anciens modèles', m: ['Pixel 7 Pro', 'Pixel 7', 'Pixel 7a', 'Pixel 6 Pro', 'Pixel 6', 'Pixel 6a', 'Pixel 5', 'Pixel 4a'] }
   ] }
 ];
-window.CABLES = ['USB-C vers USB-C', 'USB-C vers Lightning', 'USB-A vers USB-C', 'USB-A vers Lightning', 'USB-A vers Micro-USB', 'USB vers USB', 'HDMI vers HDMI', 'HDMI vers Mini HDMI', 'HDMI vers DVI', 'HDMI vers USB-C', 'VGA vers VGA', 'VGA vers DVI', 'Câble imprimante (USB-B)', 'Jack 3,5 mm vers Lightning', 'Jack 3,5 mm vers USB-C', 'Jack 3,5 mm vers USB'];
+window.CABLES = ['USB-C vers USB-C', 'USB-C vers Lightning', 'USB-A vers USB-C', 'USB-A vers Lightning', 'USB-A vers Micro-USB', 'USB vers USB', 'HDMI vers HDMI', 'HDMI vers Mini HDMI', 'HDMI vers DVI', 'HDMI vers USB-C', 'VGA vers VGA', 'VGA vers DVI', 'Câble imprimante (USB-B)', 'Jack 3,5 mm vers Jack 3,5 mm', 'Jack 3,5 mm vers Lightning', 'Jack 3,5 mm vers USB-C', 'Jack 3,5 mm vers USB'];
 window.CASQUES = ['Casque filaire Jack 3,5 mm', 'Casque Bluetooth (toutes marques)'];
 window.ECOUTEURS = ['Écouteurs USB-C', 'Écouteurs Lightning', 'Écouteurs Bluetooth (toutes marques)'];
+window.CABLE_PHOTOS = { 'Jack 3,5 mm vers Jack 3,5 mm': 'webp' };

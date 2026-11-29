@@ -118,7 +118,7 @@
           var pair = el('div', { class: 'pair' });
           [['blanc', 'Blanc'], ['noir', 'Noir']].forEach(function (c) {
             var fig = el('figure');
-            fig.appendChild(el('img', { src: 'img/cables/' + slug(x) + '-' + c[0] + '.svg', alt: 'Câble ' + x + ' ' + c[1].toLowerCase(), width: '800', height: '600', loading: 'lazy' }));
+            fig.appendChild(el('img', { src: 'img/cables/' + slug(x) + '-' + c[0] + '.' + ((window.CABLE_PHOTOS || {})[x] || 'svg'), alt: 'Câble ' + x + ' ' + c[1].toLowerCase(), width: '800', height: '600', loading: 'lazy' }));
             fig.appendChild(el('figcaption', null, c[1]));
             pair.appendChild(fig);
           });
